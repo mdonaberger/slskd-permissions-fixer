@@ -1,0 +1,23 @@
+[Unit]
+Description=SLSKD Permissions Monitor
+After=network.target
+After=docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/slskd-permission-monitor.sh
+Restart=on-failure
+RestartSec=10s
+KillSignal=SIGINT
+TimeoutStopSec=20s
+StandardOutput=journal
+StandardError=journal
+
+# Security hardening (since we need to run as root)
+ProtectSystem=full
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
