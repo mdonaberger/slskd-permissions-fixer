@@ -1,4 +1,5 @@
 #!/bin/bash
+# Please note that this script expects `slskd-permission-monitor.sh` to be copied into `/usr/local/bin/`
 
 set -e
 
